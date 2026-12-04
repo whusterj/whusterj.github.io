@@ -8,10 +8,7 @@ category: blog
 tags: ai software-engineering verification complexity ai-agents software-architecture
 readtime: 9 min
 image: /static/images/essays/verification-complexity-barrier-chart.png
-canonical_url: https://research.thinknimble.com/essays/verification-complexity-barrier/
 ---
-
-_Originally published on [research.thinknimble.com](https://research.thinknimble.com/essays/verification-complexity-barrier/)._
 
 I am developing a formal theorem I call the Verification Complexity Barrier.
 
@@ -580,7 +577,7 @@ After a while, because it's superlinear, the verification complexity takes off a
 })();
 </script>
 
-_Drag the sliders and watch where the barrier lands. ([Same model, on the canonical essay](https://research.thinknimble.com/essays/verification-complexity-barrier/).)_
+_Drag the sliders and watch where the barrier lands._
 
 We all have finite capacity - even AI agents - so there will always be a certain number of components `n` where the wall is hit. You must spend more and more effort on verification for each new component in the system.
 
@@ -678,7 +675,7 @@ Therefore $$T(n) \to \infty$$ as $$n \to n^*$$. The barrier cannot be reached in
 
 ---
 
-_First shared as [a post on X](https://x.com/whusterj/status/2027771813346820349) on February 28, 2026. The [canonical version](https://research.thinknimble.com/essays/verification-complexity-barrier/) lives on the ThinkNimble Research site._
+_First shared as [a post on X](https://x.com/whusterj/status/2027771813346820349) on February 28, 2026._
 
 [^1]: [Lehman's laws of software evolution](https://en.wikipedia.org/wiki/Lehman%27s_laws_of_software_evolution), Wikipedia.
 [^2]: Edsger W. Dijkstra, [The Humble Programmer (EWD340)](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html), 1972.

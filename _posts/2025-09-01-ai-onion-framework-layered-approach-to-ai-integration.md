@@ -7,10 +7,7 @@ category: blog
 tags: ai product-design software-architecture
 readtime: 15 min
 image: /static/images/essays/ai-onion.png
-canonical_url: https://research.thinknimble.com/essays/ai-onion-framework/
 ---
-
-_Originally published on [research.thinknimble.com](https://research.thinknimble.com/essays/ai-onion-framework/)._
 
 ## An Inspiration
 
@@ -179,4 +176,4 @@ And I think about my mom. She would have loved this tool. She would have used it
 
 ---
 
-**Acknowledgments:** Thanks to [Marcy Ewald](https://research.thinknimble.com/authors/marcy-ewald/) and [Neil Shah](https://research.thinknimble.com/authors/neil-shah/) for reviewing drafts of this essay and contributing their thoughts and feedback.
+**Acknowledgments:** Thanks to Marcy Ewald and Neil Shah for reviewing drafts of this essay and contributing their thoughts and feedback.

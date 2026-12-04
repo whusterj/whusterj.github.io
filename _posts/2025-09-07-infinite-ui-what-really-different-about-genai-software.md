@@ -7,10 +7,7 @@ category: blog
 tags: ai ui-design product-design genai software-architecture
 readtime: 12 min
 image: /static/images/essays/infinite-ui-og.png
-canonical_url: https://research.thinknimble.com/essays/infinite-ui/
 ---
-
-_Originally published on [research.thinknimble.com](https://research.thinknimble.com/essays/infinite-ui/)._
 
 People keep saying the paradigm shift with GenAI is about determinism versus nondeterminism, and I'll admit that it bothers me. I think they're pointing at the right thing but using the wrong words. The real difference is the sheer size of the state space of the user interface.
 
@@ -72,9 +69,9 @@ Organizations that build using an empirical approach will succeed in this new er
 
 ---
 
-_This essay prompted an [engaging team discussion](https://research.thinknimble.com/notes/infinite-ui/#team-discussion) about the implications of infinite state spaces for product design and the future of SaaS applications._
+_This essay prompted an engaging team discussion about the implications of infinite state spaces for product design and the future of SaaS applications._
 
-**Acknowledgments:** Thanks to [Marcy Ewald](https://research.thinknimble.com/authors/marcy-ewald/) and [Neil Shah](https://research.thinknimble.com/authors/neil-shah/) for reviewing drafts of this essay and contributing their thoughts and feedback.
+**Acknowledgments:** Thanks to Marcy Ewald and Neil Shah for reviewing drafts of this essay and contributing their thoughts and feedback.
 
 ---
 
