@@ -5,58 +5,59 @@ layout: default
 
 {% include nav.html %}
 
+<style>
+  .now-video {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 1.5rem auto;
+    border-radius: 0.33rem;
+    background: #000;
+  }
+  .now-figure {
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  .now-figure img {
+    display: block;
+    margin: 0 auto;
+  }
+  .now-figure--pixel img {
+    width: 368px;
+    image-rendering: pixelated;
+  }
+</style>
+
 <main class="row-wrap">
   <h2>What I'm up to</h2>
-  <p><i>Last Updated: April 15, 2025</i></p>
+  <p><i>Last Updated: December 5, 2026</i></p>
+
+  <h3>Snowboy</h3>
   <p>
-    I got into cycling last year and went on a three-day, ~80-mile backpacking trip in the fall with my good friend Neil.
+    Last year I made a little advent calendar for Sylvia and me on my Cardputer. This year the whole family wanted one, so I built Snowboy: a tiny virtual pet and advent calendar on a $30 ESP32-S3 touch screen. My inspiration was the Pocket Pikachu I carried around in middle school, ca. '98. I like the idea of a standalone device with the game rules built in. It feels more precious, and it can have moments of delight that get people talking. Whoever gets the most points during advent wins Christmas! There's also a web version, so everyone can play without the device. I went from a blank folder to a working device, a web game, a family server and a 90s-style ad in one day, building with Claude.
   </p>
 
-  <figure>
+  <video class="now-video" controls playsinline preload="metadata" width="540" height="960"
+      poster="/static/images/2026%20-%20Snowboy/2026-12_snowboy-ad-poster-540x960.jpg"
+      aria-label="Snowboy ad, a 42 second video in a 90s VHS style, with sound">
+    <source src="/static/images/2026%20-%20Snowboy/2026-12_snowboy-ad-vertical-540x960.mp4" type="video/mp4">
+  </video>
+
+  <figure class="now-figure">
     <picture>
-      <source srcset="/static/images/2025 - Cycling/2024-09_bikepacking-william-and-neil-1200px.webp" type="image/webp">
-      <img src="/static/images/2025 - Cycling/2024-09_bikepacking-william-and-neil-1200px.jpg" width="1200"
-          loading="lazy" class="photo" title="Bikepacking with my buddy Neil" alt="Image of me and Neil on our bikepacking trip in Fall '24" >
+      <source srcset="/static/images/2026%20-%20Snowboy/2026-11_william-holding-snowboy-1090px.webp" type="image/webp">
+      <img src="/static/images/2026%20-%20Snowboy/2026-11_william-holding-snowboy-1090px.jpg" width="1090" height="1110"
+          loading="lazy" class="photo" alt="My hand holding the Snowboy device. The screen shows a snowman in a snow globe and the date Nov 28.">
     </picture>
-    <figcaption>Me and Neil on our bikepacking trip in Fall '24</figcaption>    
+    <figcaption>Snowboy on the device, November 28</figcaption>
   </figure>
 
-  <figure>
+  <figure class="now-figure now-figure--pixel">
     <picture>
-        <source srcset="/static/images/2025 - Cycling/2024-09_bikepacking-bikes-1200px.webp" type="image/webp">
-        <img src="/static/images/2025 - Cycling/2024-09_bikepacking-bikes-1200px.jpg" width="1200"
-            loading="lazy" class="photo" title="Our fully-loaded bikes parked at a campsite" alt="Our fully-loaded bikes parked at a campsite" >
+      <source srcset="/static/images/2026%20-%20Snowboy/2026-12_snowboy-dec3-home-3x.webp" type="image/webp">
+      <img src="/static/images/2026%20-%20Snowboy/2026-12_snowboy-dec3-home-3x.png" width="1104" height="1344"
+          loading="lazy" alt="Snowboy home screen for December 3: a snowman in a snow globe and an Open Door 3 button.">
     </picture>
-    <figcaption>Our fully-loaded bikes parked at a campsite</figcaption>
+    <figcaption>The home screen on December 3</figcaption>
   </figure>
-
-  <figure>
-    <picture>
-        <source srcset="/static/images/2025 - Cycling/2024-09_busted-shins-1200px.webp" type="image/webp">
-        <img src="/static/images/2025 - Cycling/2024-09_busted-shins-1200px.jpg" width="1200"
-            loading="lazy" class="photo" title="My shins took a beating until I learned how to push off properly" alt="My shins took a beating until I learned how to push off properly" >
-    </picture>
-    <figcaption>My shins took a beating until I learned how to push off properly</figcaption>
-  </figure>
-
-  <figure>
-    <picture>
-        <source srcset="/static/images/2025 - Cycling/2024-10_biking-in-ohio-1200px.webp" type="image/webp">
-        <img src="/static/images/2025 - Cycling/2024-10_biking-in-ohio-1200px.jpg" width="1200"
-            loading="lazy" class="photo" title="My wife joined me on a ride in Cuyahoga valley" alt="My wife joined me on a ride in Cuyahoga valley" >
-    </picture>
-    <figcaption>My wife joined me on a ride in Cuyahoga valley</figcaption>
-  </figure>
-
-  <figure>
-    <picture>
-        <source srcset="/static/images/2025 - Cycling/2024-09_triplets-of-belleville-goals-1200px.webp" type="image/webp">
-        <img src="/static/images/2025 - Cycling/2024-09_triplets-of-belleville-goals-1200px.jpg" width="1200"
-            loading="lazy" class="photo" title="As the kids say, this character from the animated film 'Triplets of Belleville' is Goals" alt="As the kids say, this character from the animated film 'Triplets of Belleville' is Goals" >
-    </picture>
-    <figcaption>As the kids say, this character from the animated film 'Triplets of Belleville' is Goals</figcaption>
-  </figure>
-
-</p>
-
 </main>
