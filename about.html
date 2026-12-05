@@ -136,6 +136,24 @@ layout: default
   </div>
 
   <div class="four-thousand-weeks">
+    {% assign birth_date = "1987-09-24" %}
+    {% assign last_year = 2063 %}
+    {% assign seconds_per_week = 604800 %}
+    {% assign birth_timestamp = birth_date | date: "%s" | plus: 0 %}
+    {% assign current_timestamp = site.time | date: "%s" | plus: 0 %}
+    {% comment %}Week 1 is the week of birth.{% endcomment %}
+    {% assign weeks_lived = current_timestamp | minus: birth_timestamp | divided_by: seconds_per_week | plus: 1 %}
+    {% comment %}
+    The week of the year comes from the day of the year: days 1-7 are week 1.
+    Days 365 and 366 go in week 52, so each year has exactly 52 weeks.
+    {% endcomment %}
+    {% assign birth_year = birth_date | date: "%Y" | plus: 0 %}
+    {% assign birth_week_of_year = birth_date | date: "%j" | minus: 1 | divided_by: 7 | plus: 1 %}
+    {% assign current_year = site.time | date: "%Y" | plus: 0 %}
+    {% assign current_week_of_year = site.time | date: "%j" | minus: 1 | divided_by: 7 | plus: 1 | at_most: 52 %}
+    {% comment %}A key is (year, week) as one number in time order, for example 202649.{% endcomment %}
+    {% assign birth_key = birth_year | times: 100 | plus: birth_week_of_year %}
+    {% assign current_key = current_year | times: 100 | plus: current_week_of_year %}
     <h2>My 4000 Weeks</h2>
     <p>Born September 24, 1987</p>
     <p class="stats">Week {{ weeks_lived }} of 4000 • {{ site.time | date: "%B %d, %Y" }}</p>
@@ -267,105 +285,40 @@ layout: default
       </div>
       
       {% comment %}
-      Calculate date values and week numbers
+      The grid is a calendar: one row for each year, and 52 dots in each row.
+      Dot N is the Nth 7-day span from January 1. A dot gets its state from its
+      (year, week) key, so the fill stays in step with the calendar. A count of
+      7-day weeks from birth moves ahead of the calendar by about 1.25 days each
+      year, because a year is about 52.18 weeks long.
       {% endcomment %}
-      {% comment %}
-      Get birth date and current date in seconds
-      {% endcomment %}
-      {% assign birth_timestamp = "1987-09-24" | date: "%s" | plus: 0 %}
-      {% assign current_timestamp = site.time | date: "%s" | plus: 0 %}
-      
-      {% comment %}
-      Calculate seconds lived and convert to days then weeks
-      Divide by seconds in a day (86400) then divide by 7 for weeks
-      {% endcomment %}
-      {% assign seconds_lived = current_timestamp | minus: birth_timestamp %}
-      {% assign days_lived = seconds_lived | divided_by: 86400 %}
-      {% assign weeks_lived = days_lived | divided_by: 7 %}
-      
-      {% comment %}
-      For debugging, you can uncomment this and hardcode values when testing locally
-      But the above calculation will be dynamic based on site.time when deployed
-      {% endcomment %}
-      {% comment %}
-      {% assign weeks_lived = 1949 %}
-      {% endcomment %}
-
-      {% comment %}
-      Calculate absolute week number where birth is week 1
-      {% endcomment %}
-      {% assign total_weeks = 4000 %}
-      {% assign weeks_per_year = 52 %}
-      {% assign half_year = 26 %}
-      {% assign total_years = total_weeks | divided_by: weeks_per_year %}
-
-      {% comment %}
-      Calculate birth week position within first year (1987) dynamically
-      {% endcomment %}
-      {% assign jan1_1987 = "1987-01-01" | date: "%s" | plus: 0 %}
-      {% assign seconds_to_birth = birth_timestamp | minus: jan1_1987 %}
-      {% assign days_to_birth = seconds_to_birth | divided_by: 86400 %}
-      {% assign birth_week_of_year = days_to_birth | divided_by: 7 | plus: 1 %}
-      
-      {% comment %}
-      Create a week counter starting from 1
-      {% endcomment %}
-      {% assign absolute_week = 1 %}
-      
-      {% for year in (1987..2063) %}
-        {% assign week_in_year = 1 %}
-        
+      {% for year in (birth_year..last_year) %}
+        {% assign year_start = year | append: "-01-01" | date: "%s" | plus: 0 %}
         <div class="year-row">
           <div class="year-label">{{ year }}</div>
-          
-          <!-- First half of the year -->
-          <div class="half-year">
-            {% for week_num in (1..26) %}
-              {% if year == 1987 and week_num < birth_week_of_year %}
-                <span class="week-dot week-remaining" title="Before birth ({{ year }}, Week {{ week_num }})"></span>
-              {% elsif year == 1987 and week_num == birth_week_of_year %}
-                <span class="week-dot week-birth" title="Birth Week! ({{ year }}, Week {{ week_num }})"></span>
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% elsif absolute_week <= weeks_lived %}
-                {% if absolute_week == weeks_lived %}
-                  <span class="week-dot week-current" title="Current Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
+          {% for half in (0..1) %}
+            {% if half == 1 %}
+              <div class="half-separator"></div>
+            {% endif %}
+            <div class="half-year">
+              {% for half_week in (1..26) %}
+                {% assign week_num = half | times: 26 | plus: half_week %}
+                {% assign dot_key = year | times: 100 | plus: week_num %}
+                {% assign dot_start = week_num | minus: 1 | times: seconds_per_week | plus: year_start %}
+                {% assign dot_life_week = dot_start | minus: birth_timestamp | divided_by: seconds_per_week | plus: 1 %}
+                {% if dot_key < birth_key %}
+                  <span class="week-dot week-remaining" title="Before birth ({{ year }}, Week {{ week_num }})"></span>
+                {% elsif dot_key == birth_key %}
+                  <span class="week-dot week-birth" title="Birth Week! ({{ year }}, Week {{ week_num }})"></span>
+                {% elsif dot_key < current_key %}
+                  <span class="week-dot week-lived" title="Week {{ dot_life_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
+                {% elsif dot_key == current_key %}
+                  <span class="week-dot week-current" title="Current Week {{ weeks_lived }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
                 {% else %}
-                  <span class="week-dot week-lived" title="Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
+                  <span class="week-dot week-remaining" title="Week {{ dot_life_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
                 {% endif %}
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% else %}
-                <span class="week-dot week-remaining" title="Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% endif %}
-              {% assign week_in_year = week_in_year | plus: 1 %}
-            {% endfor %}
-          </div>
-          
-          <!-- Separator between half years -->
-          <div class="half-separator"></div>
-          
-          <!-- Second half of the year -->
-          <div class="half-year">
-            {% for week_num in (27..52) %}
-              {% if year == 1987 and week_num < birth_week_of_year %}
-                <span class="week-dot week-remaining" title="Before birth ({{ year }}, Week {{ week_num }})"></span>
-              {% elsif year == 1987 and week_num == birth_week_of_year %}
-                <span class="week-dot week-birth" title="Birth Week! ({{ year }}, Week {{ week_num }})"></span>
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% elsif absolute_week <= weeks_lived %}
-                {% if absolute_week == weeks_lived %}
-                  <span class="week-dot week-current" title="Current Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
-                {% else %}
-                  <span class="week-dot week-lived" title="Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
-                {% endif %}
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% else %}
-                <span class="week-dot week-remaining" title="Week {{ absolute_week }} of 4000 ({{ year }}, Week {{ week_num }})"></span>
-                {% assign absolute_week = absolute_week | plus: 1 %}
-              {% endif %}
-              {% assign week_in_year = week_in_year | plus: 1 %}
-            {% endfor %}
-          </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
         </div>
       {% endfor %}
     </div>
